@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}登录 - 学生管理系统{% endblock %}
+
+{% block content %}
+    <div style="max-width: 400px; margin: 0 auto; margin-top: 100px;">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title" style="text-align: center;">
+                    <span class="material-icons" style="font-size: 32px; vertical-align: middle;">lock</span>
+                    系统登录
+                </h2>
+            </div>
+            
+            <form method="POST" action="{{ url_for('login') }}" style="margin-top: 30px;">
+                <div class="form-group">
+                    <label for="username">用户名</label>
+                    <input type="text" id="username" name="username" required
+                           placeholder="请输入用户名" 
+                           style="padding: 12px; font-size: 16px;">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" name="password" required
+                           placeholder="请输入密码" 
+                           style="padding: 12px; font-size: 16px;">
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 16px; padding: 12px;">
+                        <span class="material-icons">login</span>
+                        登录
+                    </button>
+                </div>
+                
+                <div style="margin-top: 20px; text-align: center; font-size: 14px; color: #666;">
+                    <p>默认账号：admin</p>
+                    <p>默认密码：123456</p>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

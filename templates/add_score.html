@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}添加成绩 - 学生管理系统{% endblock %}
+
+{% block content %}
+    <h1 style="margin-bottom: 30px; color: #2c3e50;">
+        <span class="material-icons">add</span>
+        添加成绩
+    </h1>
+    
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">成绩录入</h2>
+        </div>
+        
+        <form method="POST" action="{{ url_for('add_score') }}" id="scoreForm">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                <div class="form-group">
+                    <label for="student_id">学生 *</label>
+                    <select id="student_id" name="student_id" required>
+                        <option value="">请选择学生</option>
+                        {% for student in students %}
+                            <option value="{{ student.student_id }}">{{ student.student_id }} - {{ student.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="chinese">语文 *</label>
+                    <input type="number" id="chinese" name="chinese" required 
+                           placeholder="请输入语文成绩" min="0" max="100" 
+                           onblur="validateNumber(this, 0, 100)">
+                </div>
+                
+                <div class="form-group">
+                    <label for="math">数学 *</label>
+                    <input type="number" id="math" name="math" required 
+                           placeholder="请输入数学成绩" min="0" max="100" 
+                           onblur="validateNumber(this, 0, 100)">
+                </div>
+                
+                <div class="form-group">
+                    <label for="english">英语 *</label>
+                    <input type="number" id="english" name="english" required 
+                           placeholder="请输入英语成绩" min="0" max="100" 
+                           onblur="validateNumber(this, 0, 100)">
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; display: flex; gap: 15px;">
+                <button type="submit" class="btn btn-primary" onclick="return validateForm('scoreForm')">
+                    <span class="material-icons">save</span>
+                    保存
+                </button>
+                <a href="{{ url_for('score_list') }}" class="btn btn-secondary">
+                    <span class="material-icons">cancel</span>
+                    取消
+                </a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

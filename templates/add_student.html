@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}添加学生 - 学生管理系统{% endblock %}
+
+{% block content %}
+    <h1 style="margin-bottom: 30px; color: #2c3e50;">
+        <span class="material-icons">person_add</span>
+        添加学生
+    </h1>
+    
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">学生信息录入</h2>
+        </div>
+        
+        <form method="POST" action="{{ url_for('add_student') }}" id="studentForm">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                <div class="form-group">
+                    <label for="student_id">学号 *</label>
+                    <input type="text" id="student_id" name="student_id" required
+                           placeholder="请输入学号" 
+                           onblur="checkStudentId(this.value)">
+                </div>
+                
+                <div class="form-group">
+                    <label for="name">姓名 *</label>
+                    <input type="text" id="name" name="name" required placeholder="请输入姓名">
+                </div>
+                
+                <div class="form-group">
+                    <label for="gender">性别 *</label>
+                    <select id="gender" name="gender" required>
+                        <option value="">请选择</option>
+                        <option value="男">男</option>
+                        <option value="女">女</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">年龄 *</label>
+                    <input type="number" id="age" name="age" required 
+                           placeholder="请输入年龄" min="1" max="100" 
+                           onblur="validateNumber(this, 1, 100)">
+                </div>
+                
+                <div class="form-group">
+                    <label for="class_name">班级 *</label>
+                    <input type="text" id="class_name" name="class_name" required placeholder="请输入班级">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">电话</label>
+                    <input type="text" id="phone" name="phone" placeholder="请输入电话">
+                </div>
+                
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label for="notes">备注</label>
+                    <textarea id="notes" name="notes" rows="4" placeholder="请输入备注信息"></textarea>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; display: flex; gap: 15px;">
+                <button type="submit" class="btn btn-primary" onclick="return validateForm('studentForm')">
+                    <span class="material-icons">save</span>
+                    保存
+                </button>
+                <a href="{{ url_for('student_list') }}" class="btn btn-secondary">
+                    <span class="material-icons">cancel</span>
+                    取消
+                </a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

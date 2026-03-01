@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}班级管理 - 学生管理系统{% endblock %}
+
+{% block content %}
+    <h1 style="margin-bottom: 30px; color: #2c3e50;">
+        <span class="material-icons">class</span>
+        班级管理
+    </h1>
+    
+    <!-- 添加班级 -->
+    <div class="card" style="margin-bottom: 20px;">
+        <div class="card-header">
+            <h2 class="card-title">添加班级</h2>
+        </div>
+        <form method="POST" action="{{ url_for('add_class') }}" style="display: grid; grid-template-columns: 1fr auto; gap: 15px; align-items: end;">
+            <div class="form-group">
+                <label for="class_name">班级名称</label>
+                <input type="text" id="class_name" name="class_name" required placeholder="请输入班级名称">
+            </div>
+            <button type="submit" class="btn btn-success">
+                <span class="material-icons">add</span>
+                添加
+            </button>
+        </form>
+    </div>
+    
+    <!-- 班级列表 -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">班级列表</h2>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>班级名称</th>
+                        <th>学生人数</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if classes %}
+                        {% for class in classes %}
+                            <tr>
+                                <td>{{ class.class_name }}</td>
+                                <td>{{ class.student_count }}</td>
+                                <td>
+                                    <form method="POST" action="{{ url_for('delete_class', class_id=class.id) }}" onsubmit="return confirmDelete('确定要删除班级 {{ class.class_name }} 吗？')">
+                                        <button type="submit" class="btn btn-danger" style="padding: 6px 12px;">
+                                            <span class="material-icons" style="font-size: 16px;">delete</span>
+                                            删除
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: #999;">暂无班级数据</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}
